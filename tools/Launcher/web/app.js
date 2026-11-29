@@ -1050,10 +1050,28 @@ function renderEffects() {
   if (el.contains(document.activeElement)) return;
   const mine = myEffects();
   paint(el, `<p class="hint">${t("effects_hint")}</p>` + EFFECT_KINDS.map((k, i) =>
-    `<label><span>${t("effect_" + k)}</span> <select class="effect-pick" data-effect="${i}">
+    `<label><span>${t("effect_" + k)}</span> <select class="effect-pick" id="effect-pick-${i}" data-effect="${i}">
       <option value="-1"${mine[i] < 0 ? " selected" : ""}>${t("effect_default")}</option>
       ${(effectLists[k] || []).filter(([n]) => n > 0).map(([n, name]) => `<option value="${n}"${n === mine[i] ? " selected" : ""}>${esc(name)}</option>`).join("")}
-    </select></label>`).join(""));
+    </select></label><div id="effect-preview-${i}"></div>`).join(""));
+  EFFECT_KINDS.forEach((_, i) => renderEffectPreview(i, $("#effect-pick-" + i).value));
+}
+
+function renderCosmeticPreview(el, item, src) {
+  paint(el, item?.[2]
+    ? `<img class="cosmetic-preview" src="${src}" alt="${esc(item[1])}">`
+    : item ? `<p class="hint">${t("cosmetic_preview_missing")}</p>` : "");
+}
+
+function renderEffectPreview(index, value) {
+  const kind = EFFECT_KINDS[index];
+  const item = effectLists?.[kind]?.find(([n]) => String(n) === value);
+  renderCosmeticPreview($("#effect-preview-" + index), item, `/img/effects/${kind}-${encodeURIComponent(value)}.png`);
+}
+
+function renderSprayPreview(value) {
+  const item = sprayList?.find(([id]) => id === value);
+  renderCosmeticPreview($("#spray-preview"), item, `/img/sprays/${encodeURIComponent(value)}.png`);
 }
 
 let sprayList = null, spraysLoading = false;
@@ -1073,15 +1091,20 @@ function renderSprays() {
   if (!S.images || !sprayList) {
     if (S.images) loadSprays();
     else sprayList = null;
+    renderSprayPreview("");
     return paint(el, `<p class="hint">${S.gameReady ? t("pictures_making") : t("pictures_none")}</p>`);
   }
   if (el.contains(document.activeElement)) return;
-  if (!sprayList.length) return paint(el, `<p class="hint">${t("sprays_none")}</p>`);
+  if (!sprayList.length) {
+    renderSprayPreview("");
+    return paint(el, `<p class="hint">${t("sprays_none")}</p>`);
+  }
   const current = S.settings.spray;
   paint(el, `<label><span>${t("spray_label")}</span> <select id="spray-pick">
     <option value="">${t("effect_default")}</option>
     ${sprayList.map(([id, name]) => `<option value="${esc(id)}"${id === current ? " selected" : ""}>${esc(name)}</option>`).join("")}
   </select></label>`);
+  renderSprayPreview($("#spray-pick").value);
 }
 
 function renderEmotes() {
@@ -1307,11 +1330,25 @@ document.addEventListener("input", (e) => {
 
 document.addEventListener("change", async (e) => {
   const el = e.target;
-  if (el.id === "spray-pick") return act("settings", { spray: el.value });
+  if (el.id === "spray-pick") {
+    renderSprayPreview(el.value);
+    const saved = await act("settings", { spray: el.value });
+    if (!saved) {
+      el.value = S.settings.spray || "";
+      renderSprayPreview(el.value);
+    }
+    return;
+  }
   if (el.dataset.effect) {
     const picks = myEffects();
     picks[+el.dataset.effect] = parseInt(el.value, 10);
-    return act("settings", { effects: picks });
+    renderEffectPreview(+el.dataset.effect, el.value);
+    const saved = await act("settings", { effects: picks });
+    if (!saved) {
+      el.value = myEffects()[+el.dataset.effect];
+      renderEffectPreview(+el.dataset.effect, el.value);
+    }
+    return;
   }
   if (el.dataset.botcar) {
     const [team, i] = el.dataset.botcar.split(":");

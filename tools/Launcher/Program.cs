@@ -603,10 +603,10 @@ namespace HmmRevive.Launcher
 
         // ---- page files (embedded web/*) ----
 
-        // Skin and emote pictures the game made on this PC (Game.EnsureImages): /img/skins/CAR-N.jpg, /img/emotes/N.png.
+        // Pictures generated from the local game by Game.EnsureImages.
         private static Response Picture(string path)
         {
-            var m = System.Text.RegularExpressions.Regex.Match(path, @"^/img/(skins/\d+-\d+\.jpg|emotes/\d+\.png)$");
+            var m = System.Text.RegularExpressions.Regex.Match(path, @"^/img/(skins/\d+-\d+\.jpg|emotes/\d+\.png|sprays/[0-9a-f]{32}\.png|effects/(?:takeoff|respawn|takedown|score)-\d+\.png)$");
             string file = m.Success ? Path.Combine(Game.ImagesDir, m.Groups[1].Value.Replace('/', '\\')) : null;
             if (file == null || !File.Exists(file)) return Response.Error("not found", 404);
             return new Response { Body = File.ReadAllBytes(file), ContentType = file.EndsWith(".png") ? "image/png" : "image/jpeg" };

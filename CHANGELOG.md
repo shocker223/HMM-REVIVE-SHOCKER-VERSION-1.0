@@ -2,6 +2,11 @@
 
 Newest first. The version is shown on the first line of every kit window (setup, play, host).
 
+## 1.10
+
+- Settings shows the selected spray's texture and inventory art for takeoff, respawn, takedown and score effects.
+  Pictures are generated from the player's Steam installation when available.
+
 ## 1.9
 
 - Added a spray selector in Settings for the Steam build. The launcher lists sprays from the local game and sends the

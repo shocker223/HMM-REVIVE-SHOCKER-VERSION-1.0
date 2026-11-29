@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using Assets.ClientApiObjects;
 using Assets.ClientApiObjects.Components;
+using Assets.ClientApiObjects.Specializations;
 using HeavyMetalMachines;
 using Pocketverse;
 using SharedUtils.Loading;
@@ -14,7 +15,8 @@ namespace HmmRevive
     /// <summary>
     /// Pictures for the launcher (--hmmrevive-dump-images=DIR, a hidden client that then quits): every skin's card art
     /// (DIR/skins/CARID-NUMBER.jpg, numbers as in CarChoice.SkinsOf / skins.txt) and the first frame of every emote's
-    /// sprite sheet (DIR/emotes/NUMBER.png, numbers as in Emotes.List). Made on each player's PC from their own game
+    /// sprite sheet (DIR/emotes/NUMBER.png, numbers as in Emotes.List), spray textures and effect inventory art.
+    /// Made on each player's PC from their own game
     /// files, so no game art ships with HMM Revive. Writes DIR/done.txt (with the mod version) when finished.
     /// </summary>
     public class ImageDump : IDynamicAssetListener<Texture2D>
@@ -59,8 +61,22 @@ namespace HmmRevive
                         jobs.Add(new Job { Asset = sprite, File = Path.Combine(dir, $"skins/{car.Key}-{n}.jpg"), Uv = new Rect(0, 0, 1, 1), Width = 320 });
                 }
             }
-            Sprays.WriteCatalog();
-            Effects.List(); // hmmrevive-effects.txt for the launcher (effects have no pictures)
+            Directory.CreateDirectory(Path.Combine(dir, "sprays"));
+            foreach (var spray in Sprays.WriteCatalog())
+                jobs.Add(new Job { Asset = spray.Value, File = Path.Combine(dir, $"sprays/{spray.Key:N}.png"), Uv = new Rect(0, 0, 1, 1), Width = 256 });
+
+            Directory.CreateDirectory(Path.Combine(dir, "effects"));
+            var effects = Effects.List();
+            var shipped = new HashSet<string>(Hoplon.Unity.Loading.Loading.Content.content.Select(c => c.AssetName), StringComparer.OrdinalIgnoreCase);
+            for (int kind = 0; kind < effects.Length; kind++)
+            {
+                for (int n = 0; n < effects[kind].Count; n++)
+                {
+                    string asset = EffectArt(effects[kind][n], shipped);
+                    if (!string.IsNullOrEmpty(asset))
+                        jobs.Add(new Job { Asset = asset, File = Path.Combine(dir, $"effects/{Effects.Kinds[kind]}-{n}.png"), Uv = new Rect(0, 0, 1, 1), Width = 256 });
+                }
+            }
             List<ItemTypeScriptableObject> emotes = Emotes.List();
             for (int n = 0; n < emotes.Count; n++)
             {
@@ -84,6 +100,22 @@ namespace HmmRevive
                     _failed++;
                     _left--;
                 }
+        }
+
+        private static string EffectArt(ItemTypeScriptableObject effect, HashSet<string> shipped)
+        {
+            try
+            {
+                var inventory = effect.GetComponent<InventoryItemTypeComponent>();
+                if (inventory == null) return null;
+                string preview = inventory.InventoryPreviewName;
+                if ((inventory.PreviewKind == ItemPreviewKind.Sprite || inventory.PreviewKind == ItemPreviewKind.SmallSprite) &&
+                    !string.IsNullOrEmpty(preview) && shipped.Contains(preview))
+                    return preview;
+                string icon = inventory.InventoryIconName;
+                return !string.IsNullOrEmpty(icon) && shipped.Contains(icon) ? icon : null;
+            }
+            catch { return null; }
         }
 
         public void OnAssetLoaded(string name, Texture2D texture)

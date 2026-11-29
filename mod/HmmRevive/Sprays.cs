@@ -25,12 +25,13 @@ namespace HmmRevive
             return new Guid(value);
         }
 
-        public static void WriteCatalog()
+        public static Dictionary<Guid, string> WriteCatalog()
         {
+            var textures = new Dictionary<Guid, string>();
             try
             {
                 var collection = GameHubBehaviour.Hub?.InventoryColletion;
-                if (collection == null || collection.AllItemTypes.Count == 0) return;
+                if (collection == null || collection.AllItemTypes.Count == 0) return textures;
                 var shipped = new HashSet<string>(Loading.Content.content.Select(c => c.AssetName), StringComparer.OrdinalIgnoreCase);
                 var lines = new List<string>();
                 foreach (var item in collection.AllItemTypes.Values.OrderBy(i => i.Name, StringComparer.Ordinal))
@@ -39,6 +40,7 @@ namespace HmmRevive
                     if (string.IsNullOrEmpty(texture) || !shipped.Contains(texture)) continue;
                     var category = collection.GetCategoryById(item.ItemCategoryId);
                     if (category?.CustomizationSlots == null || !category.CustomizationSlots.Any()) continue;
+                    textures[item.Id] = texture;
                     lines.Add(item.Id.ToString("N") + "\t" + Effects.Title(item));
                 }
                 string path = Path.Combine(Path.GetDirectoryName(Application.dataPath) ?? ".", "hmmrevive-sprays.txt");
@@ -46,6 +48,7 @@ namespace HmmRevive
                 Log.Info($"sprays: {lines.Count} shipped");
             }
             catch (Exception e) { Log.Error("spray catalog failed: " + e); }
+            return textures;
         }
 
         private static string TextureOf(ItemTypeScriptableObject item)

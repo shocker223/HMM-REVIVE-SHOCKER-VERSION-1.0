@@ -521,7 +521,8 @@ namespace HmmRevive.Launcher
                 {
                     string[] f = line.Split('\t');
                     if (f.Length >= 3 && lists.ContainsKey(f[0]) && int.TryParse(f[1], out int n))
-                        lists[f[0]].Add(new object[] { n, f.Length > 3 && f[3].Trim() != "" ? f[3].Trim() : f[2] });
+                        lists[f[0]].Add(new object[] { n, f.Length > 3 && f[3].Trim() != "" ? f[3].Trim() : f[2],
+                            File.Exists(Path.Combine(ImagesDir, "effects", $"{f[0]}-{n}.png")) });
                 }
             }
             catch { }
@@ -538,7 +539,8 @@ namespace HmmRevive.Launcher
                 {
                     string[] fields = line.Split(new[] { '\t' }, 2);
                     if (fields.Length == 2 && Guid.TryParseExact(fields[0], "N", out Guid id) && id != Guid.Empty)
-                        sprays.Add(new object[] { id.ToString("N"), fields[1] });
+                        sprays.Add(new object[] { id.ToString("N"), fields[1],
+                            File.Exists(Path.Combine(ImagesDir, "sprays", $"{id:N}.png")) });
                 }
             }
             catch (IOException) { }

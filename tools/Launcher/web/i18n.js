@@ -238,6 +238,7 @@ const STR = {
   effect_respawn: ["Respawn", "Renascer"],
   effect_takedown: ["Takedown", "Destruição"],
   effect_score: ["Scoring", "Gol"],
+  cosmetic_preview_missing: ["Preview unavailable in this installation.", "Prévia indisponível nesta instalação."],
   sprays_title: ["Sprays", "Sprays"],
   spray_label: ["Equipped spray", "Spray equipado"],
   sprays_none: ["No sprays found for this game installation.", "Nenhum spray encontrado nesta instalação do jogo."],
