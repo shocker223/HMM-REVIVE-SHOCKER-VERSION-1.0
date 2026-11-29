@@ -1,0 +1,99 @@
+HMM Revive Cloud kit @VERSION@
+========================
+Jogue Heavy Metal Machines de novo, num servidor privado rodando no PC de um de vocês. Grátis, privado e não oficial.
+Este kit não contém arquivos do jogo; ele cria uma cópia modificada do SEU próprio jogo.
+(English: see README.txt)
+Novidades desta versão: CHANGELOG.txt (em inglês)
+
+Todo mundo precisa de
+  1. Heavy Metal Machines: instalado pela Steam (grátis), ou uma cópia da pasta do jogo em qualquer lugar do PC.
+     A Steam não precisa estar instalada nem aberta: uma cópia da pasta do jogo basta.
+  2. Um jeito de chegar no PC do host: Radmin VPN (https://www.radmin-vpn.com, o mais fácil e estável até agora),
+     Tailscale (https://tailscale.com/download) ou ZeroTier (https://www.zerotier.com), instalado e na mesma rede
+     do host. Na mesma rede de casa não precisa de nenhum deles.
+
+Começando
+  - Descompacte esta pasta em qualquer lugar. De preferência no mesmo disco do jogo (não gasta espaço extra).
+    O caminho da pasta não pode ter acentos nem letras especiais: se seu usuário do Windows tem (ex.: João),
+    C:\Users\<nome>\Downloads faz o jogo fechar; use algo como C:\HMM-Revive.
+  - Clique duas vezes em HMM-Revive.exe. Na primeira vez ele oferece a instalação: encontra o jogo na Steam e cria uma cópia
+    modificada em .\instance (o original não é alterado). Jogo em outra pasta? Clique em "Escolher pasta do jogo"
+    e selecione o HMM.exe. Abre uma janela com todo o resto:
+      Play      salas (lobbies) abertas na sua rede; clique em Join, ou digite o endereço do host.
+      Host      abra a sua própria sala.
+      Settings  seu nome, carro, skin, resolução da tela.
+  - Deixe a janela preta do HMM-Revive aberta enquanto joga; feche ela para sair do launcher.
+
+Na sala
+  - Escolha seu time, carro e skin e clique em Ready. O host escolhe a arena, os pontos para vencer e os bots
+    (quantos, dificuldade e carros). Quando todos estão prontos a partida começa (ou quando o host clica em Start),
+    e o jogo de cada um abre sozinho.
+  - Depois da partida todos voltam para a sala: clique em Ready de novo para a revanche.
+  - Na partida, digite /cars no chat para ver os carros e /car <nome> para trocar de carro
+    (a troca acontece enquanto você está morto ou entre os rounds). /skins mostra as skins do seu carro e
+    /skin <número> troca a skin do mesmo jeito.
+  - Velocidade da bola: o host escolhe na sala (0.5x a 3x, 1x = normal), também durante a partida, ou digita
+    /ballspeed 1.5 no chat da partida. /ballspeed sozinho mostra a velocidade atual.
+
+SALA NA NUVEM (sem VPN, sem PC que precise ficar ligado)
+  - Em Hospedar, escolha "Na nuvem". Precisa de uma chave de convite de quem cuida da nuvem: cole uma vez onde a tela pedir
+    (fica salva no seu PC). Escolha quem pode encontrar a sala (Qualquer pessoa = aparece em Jogar, Só quem tiver o código) e uma
+    senha opcional, e a região (Brasil, EUA ou Europa: a mais perto da maioria dos jogadores), depois "Criar sala na nuvem".
+    Abre em cerca de um minuto (dois fora do Brasil). Nos primeiros segundos o servidor ainda está preparando o jogo: a sala
+    mostra isso, e a partida começa quando ele fica pronto.
+  - Se você também configurou o jogo de setembro de 2017, aparece a escolha "Jogo": o servidor da nuvem pode rodar essa
+    versão antiga (quem entrar precisa dessa cópia). Ela abre em cerca de um minuto e meio, como o jogo atual.
+  - Hospedando uma sala do jogo de setembro de 2017 no seu PC: o Windows pode pedir o firewall de novo uma vez (regra nova que
+    também libera a porta do relógio do jogo, UDP porta do jogo + 5000). Diga sim; sem ela quem entra usa o relógio próprio e pode ver -59:xx.
+  - Os jogadores acham a sala em Jogar (selo de nuvem, cadeado = senha) ou digitam o código (como a1b2c3) na caixa de entrar.
+    Entrar não precisa de chave.
+  - O servidor é apagado alguns minutos depois que o último jogador sai, ou depois de 3 horas. Se você fechar o launcher nesse
+    meio tempo, Hospedar oferece "Voltar para sua sala na nuvem". Todos precisam da mesma versão.
+
+HOST (uma pessoa, num PC que fica ligado durante a partida)
+  - No HMM-Revive.exe, vá em Host e clique em "Set up firewall" uma vez (o Windows pede administrador). Isso libera
+    a porta do jogo (UDP 9696) e da sala (TCP e UDP 9697), só para o Tailscale e redes locais
+    (Radmin VPN e ZeroTier contam como redes locais).
+  - Radmin VPN: Rede > Criar rede (nome + senha), e passe o nome e a senha para os jogadores; eles usam
+    Rede > Entrar numa rede existente. O endereço da sua sala é o seu endereço 26.x.y.z.
+  - Tailscale: compartilhe seu PC com cada jogador: https://login.tailscale.com/admin/machines > menu "..." do seu PC >
+    Share... > mande um link de convite para cada jogador. Eles veem só este PC, nenhum outro seu.
+    Depois deixe eles acessarem só as portas do jogo e da sala: https://login.tailscale.com/admin/acls > troque a
+    seção "grants" por esta abaixo e salve.
+        "grants": [
+            { "src": ["autogroup:member"], "dst": ["*"], "ip": ["*"] },
+            { "src": ["autogroup:shared"], "dst": ["*"], "ip": ["udp:9696", "tcp:9697", "udp:9697"] },
+        ],
+    A primeira linha mantém acesso total para você e seus aparelhos; a segunda deixa os jogadores acessarem só o
+    jogo (UDP 9696) e a sala (9697) no PC que você compartilhou. Se você configurou isso para um kit antigo, só com
+    "udp:9696", acrescente as duas entradas 9697, senão ninguém consegue entrar na sua sala.
+  - ZeroTier: os jogadores entram na sua rede e você autoriza cada um na página de administração dela.
+  - Clique em "Open lobby". Quem está na sua rede vê a sala em Play; os outros podem digitar o endereço que aparece na sala.
+
+Torneios (nas configurações da partida, só o host)
+  - "Draft antes de cada partida": começar a partida primeiro abre o draft na janela inteira do launcher, como no
+    League of Legends. O time que começa (Time 1) e a posição de cada jogador (1 a 4) são sorteados. Depois de 15
+    segundos de planejamento, a posição 1 de cada time bane 1 carro, e cada jogador escolhe o próprio carro nesta
+    ordem: Time 1: 1, Time 2: 2, Time 1: 2, Time 2: 1, Time 1: 1, Time 2: 1. Cada vez tem 30 segundos por padrão;
+    quando o tempo acaba, o pick fica com o carro marcado (ou um aleatório) e o ban com o carro marcado (ou nenhum).
+    Colegas de time podem pedir troca de posição (antes de escolher) ou de carro (depois de escolher), e sugerir
+    bans enquanto um colega bane (seu time vê seu nome no carro). Quando você precisa agir, a janela pisca. Seu carro
+    aparece grande com as skins. A partida começa depois de 20 segundos de finalização, ou quando todos clicarem
+    em Pronto.
+  - "2 vagas de espectador": até duas pessoas assistem à partida com a câmera de espectador do jogo, sem carro
+    (clique em "Assistir" na sala). Elas podem entrar numa partida que já está rolando.
+
+Versão mais antiga do jogo (experimental, ainda não está pronta)
+  - O HMM-Revive.exe também consegue rodar uma versão mais antiga do Heavy Metal Machines. É experimental: espere problemas. Se você tem uma cópia dela, vá em
+    Configurações > Cópias do jogo > "Adicionar cópia do jogo" e selecione o HMM.exe dela: o launcher diz se essa
+    cópia é suportada e instala ela em .\instance-<versão>. Ao hospedar com mais de uma cópia instalada, você escolhe
+    o jogo antes de abrir a sala; todos na sala precisam ter a mesma cópia instalada. Nessa versão você escolhe o
+    carro na tela de escolha do próprio jogo quando a partida começa, e o jogo mantém a loja e os números originais.
+
+O jeito antigo (ainda funciona): host.bat abre um servidor pelos menus, play.bat entra num servidor (também para
+endereços de relay), stop.bat fecha os dois. No HMM-Revive.exe, Play > "Direct connect" também entra nesses servidores.
+
+Deu problema? Diga sua versão (no topo da janela do HMM-Revive) e mande o launcher-settings.log e o arquivo mais novo
+instance\hmmrevive-client-*.log (jogadores) ou instance\hmmrevive-server-9696.log e instance\server_unity_9696.log (host)
+(na versão mais antiga do jogo, os mesmos arquivos na pasta instance-<versão> dela)
+para quem te passou este kit.

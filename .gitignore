@@ -1,0 +1,28 @@
+# Hoplon's code/assets: never commit
+decompiled/
+game_backup/
+*.dll
+*.exe
+# local
+__pycache__/
+*.pyc
+logs/
+.venv/
+.idea/
+instance/
+instance-*/
+build/
+bin/
+obj/
+# regenerable dumps derived from game data (tools/*.py)
+notes/_*.txt
+
+launcher/settings.json
+launcher-settings.json
+launcher-settings.log
+
+# per-PC build settings (tools/build.sh, tools/make_friend_kit.sh)
+tools/local.env
+
+# per-PC Claude settings (idlegate hook)
+.claude/settings.local.json
