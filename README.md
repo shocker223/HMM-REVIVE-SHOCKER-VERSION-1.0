@@ -1,14 +1,14 @@
 # HMM Revive · Shocker Version
 
-**[Baixar o kit de sprays para HMM Revive 2.0.3 · Windows · 1,4 MB](https://raw.githubusercontent.com/shocker223/HMM-REVIVE-SHOCKER-VERSION-1.0/main/sprays/Revive-2.0.3-Mods-de-Spray.zip)**
+**[Baixar o kit de sprays para Windows](https://github.com/shocker223/HMM-REVIVE-SHOCKER-VERSION-1.0/releases/download/sprays-salas-1/Revive-2.0.3-Mods-de-Spray.zip)**
 
-O ZIP inclui o launcher com **Adicionar spray**, um criador de pacotes que roda no navegador e o spray **TOMOU DO SHOCKER**. Requer uma instalação do Revive 2.0.3.
+O kit para o Revive 2.0.3 permite instalar vários sprays e compartilhar as artes equipadas pela sala. O anfitrião e os convidados usam o mesmo launcher.
 
-1. Extraia o kit na pasta onde está `HMM-Revive.exe`.
-2. Para criar sua arte jogável, abra `Criar-spray.html`, escolha uma imagem, dê um nome ao spray e salve o pacote.
-3. Abra `HMM-Revive-Sprays.exe` e vá em **Configurações → Sprays → Adicionar spray** para instalar e equipar o ZIP criado.
+1. Extraia o ZIP na pasta que contém **HMM-Revive.exe** e abra **HMM-Revive-Sprays.exe**.
+2. Em **Configurações → Sprays → Adicionar spray**, instale seus pacotes e escolha o spray equipado. Para criar um pacote a partir de uma imagem, abra **Criar-spray.html**.
+3. Hospede a sala no seu PC. Quem entrar pode baixar os sprays que faltam e confirmar a instalação pelo launcher.
 
-[Guia completo de criação, instalação e compartilhamento de sprays](sprays/LEIA-ME.md)
+[Ver o guia completo de criação, instalação e sincronização](sprays/LEIA-ME.md)
 
 ## Shocker Version
 
