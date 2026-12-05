@@ -1,6 +1,6 @@
 # HMM Revive · Shocker Version
 
-**[Baixar o kit de sprays para Windows](https://github.com/shocker223/HMM-REVIVE-SHOCKER-VERSION-1.0/releases/download/sprays-salas-1/Revive-2.0.3-Mods-de-Spray.zip)**
+**[Baixar o kit de sprays para Windows](https://raw.githubusercontent.com/shocker223/HMM-REVIVE-SHOCKER-VERSION-1.0/sprays-salas-1/sprays/Revive-2.0.3-Mods-de-Spray.zip)**
 
 O kit para o Revive 2.0.3 permite instalar vários sprays e compartilhar as artes equipadas pela sala. O anfitrião e os convidados usam o mesmo launcher.
 

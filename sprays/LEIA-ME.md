@@ -1,6 +1,6 @@
 # Sprays personalizados no HMM Revive 2.0.3
 
-**[Baixar o kit de sprays para Windows](https://github.com/shocker223/HMM-REVIVE-SHOCKER-VERSION-1.0/releases/download/sprays-salas-1/Revive-2.0.3-Mods-de-Spray.zip)**
+**[Baixar o kit de sprays para Windows](https://raw.githubusercontent.com/shocker223/HMM-REVIVE-SHOCKER-VERSION-1.0/sprays-salas-1/sprays/Revive-2.0.3-Mods-de-Spray.zip)**
 
 Você pode guardar vários sprays, equipar um por vez e jogar com pessoas que usam outras artes. Quando alguém entra na sala, o launcher baixa os sprays equipados que faltam naquele PC. A partida fica aguardando até todos confirmarem a instalação.
 
